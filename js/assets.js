@@ -1,0 +1,33 @@
+/* ASSET MAP: every image/video the site uses. Keys are the numbers used in data.js.
+   Replace a file in /assets keeping its name, or point a key to a new path. */
+const IM={
+  1:"assets/images/mbbs.jpg",
+  3:"assets/images/nursing.jpg",
+  4:"assets/images/dentistry.webp",
+  5:"assets/images/physiotherapy.webp",
+  7:"assets/images/lab.webp",
+  8:"assets/images/coding.webp",
+  12:"assets/images/boardroom.webp",
+  13:"assets/images/hotel.webp",
+  18:"assets/images/bit-bca-team.webp",
+  21:"assets/images/tv-camera.webp",
+  23:"assets/images/football.jpg",
+  24:"assets/images/cricket.jpg",
+  25:"assets/images/volleyball-athlete.webp",
+  26:"assets/images/swimming.jpg",
+  27:"assets/images/field-hockey.webp",
+  28:"assets/images/chess.jpg",
+  29:"assets/images/singing.webp",
+  30:"assets/images/dancing.webp",
+  31:"assets/images/public-speaking.jpg",
+  32:"assets/images/project-learning.webp",
+  33:"assets/images/pickleball.webp",
+  34:"assets/images/futsal.webp",
+  35:"assets/images/volleyball-school.webp",
+  36:"assets/images/basketball.webp",
+  37:"assets/images/photography.webp",
+  38:"assets/images/robotics.webp",
+  39:"assets/images/accounting.webp",
+  41:"assets/images/more-activities.webp",
+  v:"assets/video/confusion.mp4"
+};
