@@ -13,7 +13,7 @@ const IM={
   21:"assets/images/tv-camera.webp",
   23:"assets/images/football.jpg",
   24:"assets/images/cricket.jpg",
-  25:"assets/images/volleyball-athlete.webp",
+  25:"assets/images/volleyball-athlete.jpg",
   26:"assets/images/swimming.jpg",
   27:"assets/images/field-hockey.webp",
   28:"assets/images/chess.jpg",
@@ -29,5 +29,7 @@ const IM={
   38:"assets/images/robotics.webp",
   39:"assets/images/accounting.webp",
   41:"assets/images/more-activities.webp",
+  42:"assets/images/acting.jpg",
+  43:"assets/images/presentation.jpg",
   v:"assets/video/confusion.mp4"
 };
