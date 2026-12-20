@@ -49,7 +49,7 @@ const R=[["Professional football","Athletics",23,"Club & National Play: A-Divisi
 ["Presentation skills","Vital for every career",43,"Pitch Your Ideas: Doctors, engineers, and CEOs all present proposals daily.|Visual Storytelling: Turn complex data into clear, persuasive decisions.|Fast Promotion: Great presenters get noticed and promoted faster.","",1,"Success is nothing without presentation."]];
 
 /* Chapter 5 gallery: [name, group, imageKey, aspect, gridColumnSpan] */
-const G=[["Volleyball","Sports",35,"3/4",5],["Futsal","Sports",34,"4/3",4],["Basketball","Sports",36,"4/3",3],["Pickleball","Sports",33,"3/4",4],["Robotics","Creative & tech",38,"4/3",4],["Photography","Creative & tech",37,"3/4",3],["Accounting","Practical skills",39,"4/3",5],["And many more","New opportunities",41,"4/3",4]];
+const G=[["Volleyball","Sports",35,"3/4",5],["Futsal","Sports",34,"4/3",4],["Basketball","Sports",36,"4/3",3],["Pickleball","Sports",33,"3/4",4],["Robotics","Creative & tech",38,"4/3",4],["Photography","Creative & tech",37,"3/4",3],["Accounting","Practical skills",39,"4/3",5],["Dance","By Actual Choreographer",41,"3/4",4]];
 
 /* Grade XII results: [year B.S., Management %, Science %, Law %] */
 const T=[["2078",95,96,100],["2079",98,100,100],["2080",98,99,100],["2081",96,97,100],["2082",96,98,100],["2083",96,98,100]];

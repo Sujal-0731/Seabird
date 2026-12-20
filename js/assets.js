@@ -28,7 +28,7 @@ const IM={
   37:"assets/images/photography.webp",
   38:"assets/images/robotics.webp",
   39:"assets/images/accounting.webp",
-  41:"assets/images/more-activities.webp",
+  41:"assets/images/dance.jpg",
   42:"assets/images/acting.jpg",
   43:"assets/images/presentation.jpg",
   v:"assets/video/confusion.mp4"

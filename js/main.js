@@ -53,7 +53,7 @@ if(!RM){
  wds($("#wcq"));wds($("#wca"));gsap.to(".wd",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:"#wc",start:"top 60%",end:"bottom 70%",scrub:true}});
  gsap.to("#cfu .q",{rotation:18,y:-14,yoyo:true,repeat:-1,duration:.7,ease:"sine.inOut",stagger:.25});
  gsap.from("#cfu video",{xPercent:-12,opacity:0,duration:1.2,scrollTrigger:{trigger:"#cfu",start:"top 60%"}});
- gsap.from(".bd h3",{yPercent:100,stagger:.12,duration:.9,ease:"expo.out",scrollTrigger:{trigger:"#lbd",start:"top 50%"}});
+ gsap.from(".bd",{y:36,opacity:0,stagger:.12,duration:.8,ease:"power3.out",clearProps:"opacity,transform",scrollTrigger:{trigger:"#lbd",start:"top 55%",once:true}});
  gsap.from("#end .ch",{yPercent:110,opacity:0,stagger:.02,duration:.9,ease:"expo.out",scrollTrigger:{trigger:"#end",start:"top 50%"}});
  gsap.to("#end .rg circle",{scale:1.12,transformOrigin:"50% 50%",repeat:-1,yoyo:true,duration:3,stagger:.4,ease:"sine.inOut"});
  gsap.to(".lg span",{opacity:1,stagger:{each:.9,repeat:-1,yoyo:true},duration:.5});
