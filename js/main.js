@@ -115,7 +115,7 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   <button type="button" class="gx" aria-label="Close photos">×</button>
   <div class="gstage">
    <button type="button" class="gnav gprev" aria-label="Previous photo">‹</button>
-   <figure class="gmedia"><img id="gimg" alt="" hidden><div class="gph" id="gph" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span>Photo coming soon</span></div></figure>
+   <figure class="gmedia"><img id="gimg" alt="" hidden><div class="gph" id="gph" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg><span>Photo coming soon</span></div><div class="gres" id="gres" hidden></div></figure>
    <button type="button" class="gnav gnext" aria-label="Next photo">›</button>
   </div>
   <div class="gcap">
@@ -126,19 +126,46 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
  </div>`;
  document.body.append(mod);
 
- const box=$(".gbox",mod),img=$("#gimg",mod),ph=$("#gph",mod),title=$("#gtitle",mod),desc=$("#gdesc",mod),stream=$("#gstream",mod),count=$("#gcount",mod),sub=$("#gsub"),num=$("#gnum"),prev=$(".gprev",mod),next=$(".gnext",mod),closeBtn=$(".gx",mod);
- let isOpen=false,list=[],idx=0,loadTok=0,anim=null,touch=null,lastSwipe=0;
+ const box=$(".gbox",mod),img=$("#gimg",mod),ph=$("#gph",mod),gres=$("#gres",mod),title=$("#gtitle",mod),desc=$("#gdesc",mod),stream=$("#gstream",mod),count=$("#gcount",mod),sub=$("#gsub"),num=$("#gnum"),prev=$(".gprev",mod),next=$(".gnext",mod),closeBtn=$(".gx",mod);
+ let isOpen=false,list=[],idx=0,loadTok=0,anim=null,resAnim=null,touch=null,lastSwipe=0;
 
+ function resultsInfo(){
+  if(typeof T==="undefined"||!T.length||typeof RESULT_COL==="undefined"||RESULT_COL[cf]==null)return null;
+  const col=RESULT_COL[cf],label=(typeof RESULT_LABEL!=="undefined"&&RESULT_LABEL[cf])||D[cf].t;
+  return {col,label,rows:T.map(r=>({year:r[0],val:Number(r[col+1])})),first:T[0][0],last:T[T.length-1][0]};
+ }
+ function gallerySlides(){
+  const out=(GALLERY[cf]||[]).map(p=>({...p}));
+  const ri=resultsInfo();
+  if(ri)out.push({result:true,title:"Results — "+ri.label+" stream",desc:"Grade XII results, "+ri.first+"–"+ri.last+" B.S.",info:ri});
+  return out;
+ }
  function syncBtn(){
-  const color=(D[cf]&&D[cf].c)||"#2878FF",n=(GALLERY[cf]||[]).length;
+  const color=(D[cf]&&D[cf].c)||"#2878FF",n=gallerySlides().length;
   btn.style.setProperty("--fc",color);
   num.textContent=n?String(n):"";
-  sub.textContent=n?(n===1?"1 photo":n+" photos"):"No photos added yet";
+  sub.textContent=n?(n===1?"1 slide":n+" slides"):"No photos added yet";
   btn.disabled=!n;btn.classList.toggle("empty",!n);
-  btn.setAttribute("aria-label",n?`Seabird photos, ${D[cf].t}, ${n} ${n===1?"photo":"photos"}`:`Seabird photos, ${D[cf].t}, no photos added yet`);
+  btn.setAttribute("aria-label",n?`Seabird photos, ${D[cf].t}, ${n} ${n===1?"slide":"slides"}`:`Seabird photos, ${D[cf].t}, no photos added yet`);
+ }
+ function renderResults(it){
+  const info=it.info;if(!info)return;
+  gres.innerHTML=`<div class="gres-hd"><h3>Seabird's Grade XII results</h3><p class="gres-sub">${info.label} stream</p></div><div class="gres-rows">${info.rows.map(r=>`<div class="gr" data-v="${r.val}"><span class="gr-y">${r.year} B.S.</span><div class="gr-bar"><i></i></div><span class="gr-v">${r.val}%</span></div>`).join("")}</div><p class="gres-ft">\u201cSeabird, your dream destination. Enroll soon to be the architect for yourself.\u201d</p>`;
+  const rows=[...gres.querySelectorAll(".gr")];
+  const finish=()=>rows.forEach(row=>{const v=row.dataset.v;row.querySelector(".gr-v").textContent=v+"%";row.querySelector(".gr-bar i").style.width=v+"%";});
+  if(RM||!window.gsap){finish();return;}
+  resAnim=gsap.timeline({delay:.16});
+  rows.forEach((row,i)=>{
+   const v=+row.dataset.v,el=row.querySelector(".gr-v"),bar=row.querySelector(".gr-bar i"),o={n:0};
+   el.textContent="0%";bar.style.width="0%";
+   resAnim.to(o,{n:v,duration:1.05,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.n)+"%";},onComplete:()=>{el.textContent=v+"%";}},i*.05)
+    .fromTo(bar,{width:"0%"},{width:v+"%",duration:1.05,ease:"power2.out"},i*.05);
+  });
+  resAnim.eventCallback("onComplete",()=>{finish();resAnim=null;});
  }
 
  function render(){
+  if(resAnim){resAnim.kill();resAnim=null;}
   const it=list[idx]||{};
   stream.textContent=D[cf].t;
   title.textContent=it.title||"";
@@ -150,7 +177,8 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   prev.hidden=!multi;next.hidden=!multi;
   mod.setAttribute("aria-label","Seabird photos — "+D[cf].t);
   const tok=++loadTok;
-  img.hidden=true;ph.hidden=true;
+  img.hidden=true;ph.hidden=true;gres.hidden=true;gres.innerHTML="";img.onload=null;img.onerror=null;img.removeAttribute("src");
+  if(it.result){gres.hidden=false;renderResults(it);return;}
   const showPh=()=>{if(tok!==loadTok)return;img.hidden=true;img.removeAttribute("src");ph.hidden=false;};
   if(!it.file){showPh();return;}
   img.onload=()=>{if(tok!==loadTok)return;img.hidden=false;ph.hidden=true;};
@@ -164,16 +192,17 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   idx=(idx+dir+list.length)%list.length;
   if(RM){render();return;}
   if(anim)anim.kill();
-  gsap.killTweensOf([img,".gcap",box]);
+  if(resAnim){resAnim.kill();resAnim=null;}
+  gsap.killTweensOf([img,".gres",".gcap",box]);
   anim=gsap.timeline()
-   .to([img,".gcap"],{opacity:0,x:dir*26,duration:.16,ease:"power1.in"})
+   .to([img,".gres",".gcap"],{opacity:0,x:dir*26,duration:.16,ease:"power1.in"})
    .add(()=>render())
-   .to([img,".gcap"],{opacity:1,x:0,duration:.3,ease:"power2.out",clearProps:"opacity,transform"});
+   .to([img,".gres",".gcap"],{opacity:1,x:0,duration:.3,ease:"power2.out",clearProps:"opacity,transform"});
  }
 
  function openGallery(){
   if(isOpen)return;
-  list=GALLERY[cf]||[];
+  list=gallerySlides();
   if(!list.length)return;
   isOpen=true;idx=0;
   syncBtn();
@@ -183,7 +212,7 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   mod.hidden=false;
   render();
   if(anim){anim.kill();anim=null;}
-  gsap.killTweensOf([mod,box,img,".gcap"]);
+  gsap.killTweensOf([mod,box,img,".gres",".gcap"]);
   if(RM){gsap.set(mod,{opacity:1});gsap.set(box,{opacity:1,y:0,scale:1});}
   else{
    gsap.fromTo(mod,{opacity:0},{opacity:1,duration:.25,ease:"power1.out"});
@@ -197,10 +226,11 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   isOpen=false;
   document.documentElement.classList.remove("gopen");document.body.classList.remove("gopen");
   if(anim){anim.kill();anim=null;}
+  if(resAnim){resAnim.kill();resAnim=null;}
   const done=()=>{mod.hidden=true;gsap.set(mod,{clearProps:"opacity"});if(!isOpen&&document.activeElement!==btn)btn.focus({preventScroll:true});};
   if(RM){done();}
   else{
-   gsap.killTweensOf([mod,box,img,".gcap"]);
+   gsap.killTweensOf([mod,box,img,".gres",".gcap"]);
    gsap.to(box,{opacity:0,y:18,scale:.98,duration:.2,ease:"power2.in"});
    gsap.to(mod,{opacity:0,duration:.22,ease:"power1.in",onComplete:done});
   }
