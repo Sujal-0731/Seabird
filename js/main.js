@@ -75,19 +75,20 @@ ScrollTrigger.matchMedia({"(min-width:901px)":()=>{
 const bs=$$(".bd");let bi=0,bt;const bo=i=>{bs.forEach((b,j)=>b.classList.toggle("on",j==i));bi=i};bs.forEach((b,i)=>b.onclick=()=>{clearInterval(bt);bo(i)});bt=setInterval(()=>bo((bi+1)%3),3800);
 
 /* presentation controls */
-let stops=[];
+let stops=[],lastTarget=null,navPrev=null,navNext=null;
+function updateNav(){if(!navPrev||!navNext)return;const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);const y=lastTarget!=null?Math.max(0,Math.min(lastTarget,max)):scrollY;navPrev.setAttribute("aria-disabled",y<=1?"true":"false");navNext.setAttribute("aria-disabled",y>=max-1?"true":"false")}
 function calc(){stops=[];$$("[data-stop]").forEach(el=>{if(el.id=="pil"&&pST){for(let a=0;a<4;a++)stops.push(pST.start+(a?(a/4+.02):0)*(pST.end-pST.start))}
  else if(el.id=="reel"&&rST){for(let i=0;i<rN;i++)stops.push(rST.start+i/(rN-1)*(rST.end-rST.start))}
- else stops.push(el.getBoundingClientRect().top+scrollY)});stops.sort((a,b)=>a-b)}
+ else stops.push(el.getBoundingClientRect().top+scrollY)});stops.sort((a,b)=>a-b);updateNav()}
 ScrollTrigger.addEventListener("refresh",calc);addEventListener("load",()=>{ScrollTrigger.refresh();calc()});document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());{let w;new ResizeObserver(()=>{clearTimeout(w);w=setTimeout(()=>ScrollTrigger.refresh(),300)}).observe(document.body)}
-const go=y=>gsap.to(window,{scrollTo:{y,autoKill:false},duration:RM?0:.9,ease:"power3.inOut",overwrite:true});
-function step(d){calc();const y=scrollY,vh=innerHeight,inP=s=>s&&y>=s.start-2&&y<=s.end+2;let t=d>0?stops.find(s=>s>y+10):[...stops].reverse().find(s=>s<y-10);if(t!=null&&Math.abs(t-y)>vh*1.15&&!inP(pST)&&!inP(rST))t=y+d*vh*.9;go(t!=null?t:(d>0?document.body.scrollHeight:0))}
+function go(y){lastTarget=y;const tgt=y;gsap.to(window,{scrollTo:{y,autoKill:false},duration:RM?0:.9,ease:"power3.inOut",overwrite:true,onComplete:()=>{if(lastTarget===tgt)lastTarget=null;updateNav()}});updateNav()}
+function step(d){calc();const y=lastTarget!=null?lastTarget:scrollY,vh=innerHeight,inP=s=>s&&y>=s.start-2&&y<=s.end+2;let t=d>0?stops.find(s=>s>y+10):[...stops].reverse().find(s=>s<y-10);if(t!=null&&Math.abs(t-y)>vh*1.15&&!inP(pST)&&!inP(rST))t=y+d*vh*.9;go(t!=null?t:(d>0?document.body.scrollHeight:0))}
 NV.forEach((a,i)=>a.onclick=e=>{e.preventDefault();const el=$(a.getAttribute("href"));go(el.getBoundingClientRect().top+scrollY)});
 const inEx=()=>{const r=$("#ex").getBoundingClientRect();return r.top<innerHeight*.4&&r.bottom>innerHeight*.6};
 function nodeStep(d){const n=D[cf].n.length;let i=ci+d,k=cf;if(i>=n){k=ORD[(ORD.indexOf(cf)+1)%4];i=0}else if(i<0){k=ORD[(ORD.indexOf(cf)+3)%4];i=D[k].n.length-1}pick(k,i)}
 const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 const pm=on=>{document.body.classList.toggle("pm",on);if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen()};
-$("#bP").onclick=()=>pm(!document.body.classList.contains("pm"));$("#bF").onclick=fs;$("#bR").onclick=()=>$("#rv").classList.toggle("on");
+$("#bP").onclick=()=>pm(!document.body.classList.contains("pm"));$("#bR").onclick=()=>$("#rv").classList.toggle("on");
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("pm")});
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,rv=$("#rv");
  if(k=="Escape"){rv.classList.remove("on");document.body.classList.remove("pm");return}
@@ -99,6 +100,22 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
  else if(k=="Home"){e.preventDefault();go(0)}else if(k=="End"){e.preventDefault();go(document.body.scrollHeight)}
  else if(k=="f"||k=="F")fs();else if(k=="p"||k=="P")pm(!document.body.classList.contains("pm"));else if(k=="r"||k=="R")rv.classList.toggle("on");
  else if("1234".includes(k)&&k.length==1&&inEx())pick(ORD[+k-1],0)});
+
+/* On-screen Prev / Next slide buttons */
+navPrev=$("#bPrev");navNext=$("#bNext");
+if(navPrev&&navNext){
+ const wireNav=(btn,d)=>{
+  const press=()=>{if(btn.getAttribute("aria-disabled")==="true")return;step(d)};
+  const touchPress=()=>{const now=Date.now();if(now-(btn._nvTouch||0)<100)return;btn._nvTouch=now;press()};
+  btn.addEventListener("click",()=>{if(Date.now()-(btn._nvTouch||0)<350)return;press()});
+  btn.addEventListener("touchend",e=>{e.preventDefault();touchPress()},{passive:false});
+  btn.addEventListener("pointerup",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")touchPress()});
+  btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){e.preventDefault();e.stopPropagation();if(!e.repeat)press()}});
+ };
+ wireNav(navPrev,-1);wireNav(navNext,1);
+ addEventListener("scroll",updateNav,{passive:true});
+ updateNav();
+}
 
 /* Seabird photos gallery (Career Explorer) — content comes from GALLERY in data.js */
 (function(){
@@ -287,4 +304,53 @@ addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
  }else{inView=true;btn.hidden=false;}
  new MutationObserver(syncBtn).observe(ex,{attributes:true,attributeFilter:["style"]});
  syncBtn();
+})();
+
+/* Confusion: three issues in #cfu and the wrong/right question slide (#qst). All text comes from CONFUSION in data.js. */
+(function(){
+ if(typeof CONFUSION==="undefined")return;
+ const il=$("#cqIssues");
+ if(il){
+  CONFUSION.issues.forEach((txt,i)=>{
+   const li=document.createElement("li");li.className="cq-issue";
+   const n=document.createElement("span");n.className="cq-num";n.textContent=String(i+1);
+   const t=document.createElement("span");t.className="cq-txt";t.textContent=txt;
+   li.append(n,t);il.append(li);
+  });
+  if(!RM)gsap.from(".cq-issue",{y:26,opacity:0,stagger:.16,duration:.55,ease:"power3.out",clearProps:"opacity,transform",scrollTrigger:{trigger:"#cfu",start:"top 60%",once:true}});
+ }
+ const sec=$("#qst");if(!sec)return;
+ const W=CONFUSION.wrong,R=CONFUSION.right;
+ const halves=document.createElement("div");halves.className="cq-halves";
+ const left=document.createElement("div");left.className="cq-half cq-wrong";
+ const ll=document.createElement("p");ll.className="cq-label";ll.textContent=W.label;
+ const lq=document.createElement("h2");lq.className="cq-question";lq.textContent=W.q;
+ const st=document.createElement("span");st.className="cq-strike";st.setAttribute("aria-hidden","true");lq.append(st);
+ const chips=document.createElement("div");chips.className="cq-chips";
+ W.vehicles.forEach(v=>{const c=document.createElement("span");c.className="cq-chip";c.textContent=v;chips.append(c)});
+ left.append(ll,lq,chips);
+ const right=document.createElement("div");right.className="cq-half cq-right";
+ const rl=document.createElement("p");rl.className="cq-label";rl.textContent=R.label;
+ const rq=document.createElement("h2");rq.className="cq-question";rq.textContent=R.q;
+ right.append(rl,rq);
+ halves.append(left,right);
+ const NS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","cq-route");svg.setAttribute("viewBox","0 0 1200 90");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+ svg.innerHTML='<defs><linearGradient id="cqGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2878FF"/><stop offset=".55" stop-color="#A8E6CF"/><stop offset="1" stop-color="#FF8A45"/></linearGradient></defs><path class="cq-path" pathLength="1" d="M70 68 C 250 12, 430 20, 590 56 S 950 86, 1130 82" fill="none" stroke="url(#cqGrad)" stroke-width="4" stroke-linecap="round"/><g class="cq-pin" transform="translate(1130 82)"><path d="M0 0C-6-8-22-20-22-38a22 22 0 1 1 44 0C22-20 6-8 0 0Z" fill="#FF8A45"/><circle cy="-38" r="8" fill="#101827"/></g><circle class="cq-start" cx="70" cy="68" r="7" fill="#2878FF"/><circle class="cq-start" cx="70" cy="68" r="13" fill="none" stroke="#2878FF" stroke-width="2" opacity=".5"/>';
+ const tag=document.createElement("p");tag.className="cq-tagline";
+ const tg=CONFUSION.tagline,k=tg.indexOf("destination");
+ if(k>=0){tag.append(document.createTextNode(tg.slice(0,k)));const em=document.createElement("span");em.className="cq-dest";em.textContent="destination";tag.append(em,document.createTextNode(tg.slice(k+"destination".length)))}else tag.textContent=tg;
+ sec.append(halves,svg,tag);
+ if(RM)return;
+ ScrollTrigger.create({trigger:sec,start:"top 62%",once:true,onEnter:()=>{
+  const path=$(".cq-path",svg),pin=$(".cq-pin",svg),starts=$$(".cq-start",svg);
+  gsap.timeline()
+   .from([ll,lq,chips],{y:18,opacity:0,duration:.45,stagger:.05,ease:"power3.out",clearProps:"opacity,transform"},0)
+   .fromTo(st,{scaleX:0},{scaleX:1,duration:.55,ease:"power2.inOut",clearProps:"transform"},.55)
+   .fromTo(left,{opacity:1},{opacity:.66,duration:.5,ease:"power2.out",clearProps:"opacity"},.75)
+   .from([rl,rq],{y:24,opacity:0,duration:.55,stagger:.06,ease:"power3.out",clearProps:"opacity,transform"},1.1)
+   .fromTo(path,{strokeDashoffset:1},{strokeDashoffset:0,duration:.8,ease:"power2.inOut",clearProps:"strokeDashoffset"},1.55)
+   .from([pin,...starts],{opacity:0,duration:.35,ease:"power1.out",clearProps:"opacity"},2.15)
+   .from(tag,{y:20,opacity:0,duration:.55,ease:"power3.out",clearProps:"opacity,transform"},2.35);
+ }});
 })();

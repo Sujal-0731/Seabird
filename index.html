@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css"></head><body>
 <div id="bar"></div><div id="mk">Seabird · The World After SEE</div>
-<div id="ctl"><button id="bP" title="Presentation mode (P)">Present</button><button id="bF" title="Fullscreen (F)">Fullscreen</button><button id="bR" title="Presenter notes (R)">Notes</button></div>
+<div id="ctl"><button type="button" id="bPrev" class="nv-btn nv-prev" aria-label="Previous slide" title="Previous slide" aria-disabled="true"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M12 2.5L4.5 9l7.5 6.5"/></svg></button><button type="button" id="bNext" class="nv-btn nv-next" aria-label="Next slide" title="Next slide"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6 2.5L13.5 9 6 15.5"/></svg></button><button id="bP" title="Presentation mode (P)">Present</button><button id="bR" title="Presenter notes (R)">Notes</button></div>
 <nav aria-label="Chapters"><a href="#c1"><span>After SEE</span><i></i></a><a href="#c2"><span>Understand yourself</span><i></i></a><a href="#c3"><span>Academic pathways</span><i></i></a><a href="#c4"><span>Beyond academics</span><i></i></a><a href="#c5"><span>Your next chapter</span><i></i></a></nav>
 
 <header id="c1" class="dk" data-stop><section id="hero" class="dk" style="min-height:100vh">
@@ -13,7 +13,8 @@
 
 <header class="op" id="c2" data-c="2" data-stop><div class="pn"></div><span class="no">02</span><h2>Understand yourself</h2><p>Before you pick a path, know what you’re choosing with.</p></header>
 <section class="lt" id="wc" data-stop><p class="big" id="wcq">What is a career?</p><p class="big s" id="wca" style="margin-top:5vh">A lifelong journey combining education, passion, skills, and purposeful work.</p></section>
-<section class="lt cf" id="cfu" data-stop style="min-height:90vh;padding-top:4vh"><video id="vid" muted loop playsinline autoplay aria-label="Animated student dreaming of many careers"></video><h2 class="big">Confusion<span class="q">?</span><span class="q">?</span></h2></section>
+<section class="lt cf" id="cfu" data-stop style="min-height:90vh;padding-top:4vh"><video id="vid" muted loop playsinline autoplay aria-label="Animated student dreaming of many careers"></video><h2 class="big">Confusion<span class="q">?</span><span class="q">?</span></h2><ol class="cq-issues" id="cqIssues"></ol></section>
+<section class="dk cq-slide" id="qst" data-stop></section>
 <section class="dk" id="pil" data-stop data-pin>
 <div><p style="opacity:.7;margin-bottom:2rem">Three pillars to choose your career</p>
 <div class="pl"><h3>Personal interest</h3><p>Subjects you genuinely enjoy studying.</p></div>
@@ -40,7 +41,7 @@
 <h2 aria-label="Your next chapter starts now."><span class="ln">Your next</span><span class="ln">chapter starts</span><span class="ln" style="color:var(--or)">now.</span></h2><p class="a">Choose Wisely, Work Consistently, Succeed!</p><p class="b">Align your passion with hard work and strong presentation skills to build an unstoppable future.</p></section>
 
 <div id="rv" role="dialog" aria-label="Presenter notes"><h2>Presenter notes</h2>
-<h4>Keys</h4><ul><li><kbd>Space</kbd> <kbd>↓</kbd> next · <kbd>↑</kbd> back · <kbd>←</kbd> <kbd>→</kbd> step through careers in the explorer</li><li><kbd>1</kbd>–<kbd>4</kbd> switch stream · <kbd>P</kbd> presentation mode · <kbd>F</kbd> fullscreen · <kbd>R</kbd> this panel · <kbd>Esc</kbd> exit</li></ul>
+<h4>Keys</h4><ul><li><kbd>Space</kbd> <kbd>↓</kbd> next · <kbd>↑</kbd> back · on-screen Prev / Next buttons also move between slides · <kbd>←</kbd> <kbd>→</kbd> step through careers in the explorer</li><li><kbd>1</kbd>–<kbd>4</kbd> switch stream · <kbd>P</kbd> presentation mode · <kbd>F</kbd> toggles fullscreen · <kbd>R</kbd> this panel · <kbd>Esc</kbd> exit</li></ul>
 <h4>Please verify before presenting (shown exactly as in the PPT)</h4><ul><li>MBBS private fees NPR 41–46 Lakhs; “8+ years including MD”; BDS about NPR 21 Lakhs.</li><li>Banking “2 Crore+” executive income; cricket “15–20 national contracts”; football peak span 10–12 years.</li><li>Nursing demand in Australia/UK; paid hotel internships in Dubai and Europe; MEC exam; CA articleship 3 years.</li><li>Results table: the slide titled it “last 4 years” but lists 2078–2083 B.S. (six years). Title omitted here; confirm 2083 figures.</li><li>Institution is “School” in the opening and “College / International College” on brand slides.</li><li>Athlete photos (football, cricket, volleyball) are from the PPT: confirm usage rights. The wide football photo was left out.</li><li>Allied Health, Sports Management, Law, Journalism, BA/B.Ed have no durations or fees in the PPT. The singing and dancing challenge text appears cut off.</li></ul></div>
 
 <script src="js/vendor/gsap.min.js"></script>

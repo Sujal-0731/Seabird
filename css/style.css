@@ -19,13 +19,13 @@ section,header.op{position:relative;min-height:100vh;padding:12vh 6vw;overflow:h
 #bar{position:fixed;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--blue),var(--or));transform:scaleX(0);transform-origin:0 50%;z-index:60}
 #mk,#ctl,nav{position:fixed;z-index:50;color:#fff}#mk{background:#101827cc;padding:.35rem .8rem;border-radius:99px}
 #mk{left:2.5vw;top:calc(2.4vh + env(safe-area-inset-top,0px));font:800 .9rem "Plus Jakarta Sans";letter-spacing:.02em}
-#ctl{right:2.5vw;top:calc(2vh + env(safe-area-inset-top,0px));display:flex;gap:.6rem;transition:opacity .3s}
+#ctl{right:2.5vw;top:calc(2vh + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:.6rem;transition:opacity .3s}
 #ctl button{background:#101827d9;border:1.5px solid #fff;border-radius:99px;padding:.35em 1em;cursor:pointer;font-size:.8rem}
 nav{right:2.5vw;top:50%;transform:translateY(-50%);display:grid;gap:1.1rem;justify-items:end}
 nav a{color:#fff;text-decoration:none;display:flex;gap:.7rem;align-items:center;font-size:.78rem;opacity:.45;transition:opacity .3s}
 nav a span{opacity:0;transition:opacity .3s;font-weight:700;background:#101827;padding:.2em .7em;border-radius:99px}nav a:hover span,nav a:focus-visible span{opacity:1}
 nav a i{width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:#101827;box-shadow:0 0 0 2px #101827;transition:.3s}nav a.on{opacity:1}nav a.on i{background:#fff;transform:scale(1.35)}
-.pm nav,.pm #mk{display:none}.pm #ctl{opacity:0}.pm #ctl:hover,.pm #ctl:focus-within{opacity:1}
+.pm nav,.pm #mk{display:none}.pm #ctl #bP,.pm #ctl #bR{opacity:0;transition:opacity .3s}.pm #ctl:hover #bP,.pm #ctl:hover #bR,.pm #ctl:focus-within #bP,.pm #ctl:focus-within #bR{opacity:1}
 #hero{display:grid;align-content:end;padding-bottom:9vh}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #hero h1{position:relative;font-size:clamp(2.6rem,7.3vw,10rem);text-transform:uppercase}
@@ -170,3 +170,42 @@ html.gopen,body.gopen{overflow:hidden}
 @media(max-height:760px) and (min-width:901px){#ex{padding-top:46px;padding-bottom:.2vh}#ex .tp{margin-bottom:0}#tabs{margin-bottom:0}#ex .ex{grid-template-columns:minmax(0,50fr) minmax(0,50fr)}#dt .nt{padding:.15rem .7rem;line-height:1.22}#dt ul.l li{line-height:1.32}}
 @media(max-width:900px){#ex{padding:5vh 6vw 4vh}#ex .tp{gap:4vw;margin-bottom:2.4vh}#ex h2{font-size:clamp(2.2rem,4.2vw,5.4rem);max-width:14ch}#ex .pr{max-width:40rem;opacity:.8;font-size:.92em;line-height:1.5}#tabs{gap:1rem 2rem;margin-bottom:2.4vh}#tabs button{padding:.2em 0;font:800 clamp(1.1rem,1.8vw,2.2rem) "Plus Jakarta Sans";opacity:.55}.ex{gap:4vw}#tree{column-gap:5vw}.root{font:800 clamp(1.6rem,2.6vw,3.4rem)/1 "Plus Jakarta Sans"}.root small{font:500 .9rem "DM Sans";opacity:.7;margin-top:.6em}#tree li button{padding:.26em .2em;opacity:.62;font:700 clamp(.95rem,1.2vw,1.55rem) "Plus Jakarta Sans";line-height:normal;align-items:center;white-space:normal}#tree li button span{font:500 .72em "DM Sans";opacity:.7;white-space:normal;flex:initial}.fn{margin-top:1.4rem;font-size:.9em;opacity:.85}#dt{grid-template-columns:1fr auto;gap:0 2.4vw}#dt .hd{display:block}#dt h3{font-size:clamp(2.2rem,3.8vw,4.8rem)}#dt em{font-size:.8em;line-height:normal;padding:.2em .8em;margin-top:.9rem}#dt .sub{margin-top:.7rem;opacity:.75;font-size:1.1em;line-height:1.5}#dt .st{gap:3vw;margin:1rem 0 .4rem}#dt .st>div{display:block}#dt .st dt{font-size:.8em;opacity:.65;white-space:normal}#dt .st dd{font:800 clamp(1.4rem,2.2vw,2.8rem)/1.1 "Plus Jakarta Sans";max-width:15ch}#dt .nt{font-size:inherit;line-height:1.5;background:#FF8A4526;border-left:4px solid var(--or);padding:.7rem 1rem;margin:.6rem 0;color:inherit}#dt .cols{gap:2.4vw;margin-top:1rem}#dt .cols h4{font-size:1.3em;line-height:.95;margin-bottom:.5rem;font-weight:800}#dt .cols>div:first-child h4,#dt .cols>div:last-child h4{font-weight:800}#dt ul.l{gap:.55rem}#dt ul.l li{font-size:.98em;line-height:1.35;padding-left:1em;hyphens:manual;color:inherit}#dt ul.l li::before{width:.4em;height:.4em;top:.6em;background:currentColor;opacity:.5;box-shadow:none}#dt ul.l b{color:inherit;font-weight:700}.mu{opacity:.6;font-size:.92em;color:inherit}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Confusion: number list inside #cfu and the wrong/right question slide (#qst). Text comes from CONFUSION in js/data.js. */
+.cq-issues{list-style:none;grid-column:2;align-self:start;display:grid;width:100%;margin-top:calc(clamp(.6rem,1.6vh,1.1rem) - 6vw)}
+.cq-issue{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:clamp(.65rem,1.15vw,1.2rem);padding:clamp(.5rem,1.35vh,.95rem) 0}
+.cq-issue+.cq-issue{border-top:1.5px solid #1018272b}
+.cq-num{font:800 clamp(1.9rem,2.6vw,3.1rem)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:#FF8A45;min-width:1.05em}
+.cq-txt{font:700 clamp(1.15rem,1.75vw,2.35rem)/1.28 "DM Sans",sans-serif;letter-spacing:-.01em;color:#101827}
+.cq-slide{display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(.7rem,2.2vh,1.8rem);min-height:100vh;padding:clamp(4rem,8vh,6rem) 6vw clamp(2.5rem,5.5vh,4.5rem)}
+.cq-halves{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,6rem);align-items:start;align-self:center}
+.cq-half{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(.5rem,1.6vh,1.1rem)}
+.cq-wrong{opacity:.66}
+.cq-right{border-left:2px solid #ffffff24;padding-left:clamp(1.2rem,3vw,3.2rem)}
+.cq-label{font:800 clamp(1.05rem,1.25vw,1.55rem)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:0}
+.cq-right .cq-label{color:var(--mint)}
+.cq-question{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0;color:var(--iv);max-width:100%}
+.cq-wrong .cq-question{position:relative;font-size:clamp(2.1rem,2.8vw,4rem)}
+.cq-right .cq-question{font-size:clamp(2.35rem,3.1vw,4.6rem);text-shadow:0 0 26px #2878FF9c,0 0 72px #2878FF55}
+.cq-strike{position:absolute;left:-2%;right:-2%;top:.53em;height:max(4px,.075em);background:var(--or);border-radius:99px;transform-origin:0 50%;transform:scaleX(1);pointer-events:none}
+.cq-chips{display:flex;flex-wrap:wrap;gap:clamp(.45rem,1.2vh,.8rem) clamp(.5rem,1vw,1rem);margin-top:clamp(.15rem,.9vh,.7rem)}
+.cq-chip{display:inline-flex;align-items:center;font:700 clamp(1.05rem,1.35vw,1.6rem)/1 "DM Sans",sans-serif;letter-spacing:.01em;color:var(--iv);padding:.55em 1.05em;border:1.5px solid #f5f3ed66;border-radius:999px;background:#ffffff0f}
+.cq-route{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.cq-path{stroke-dasharray:1;stroke-dashoffset:0}
+.cq-tagline{font:800 clamp(2.45rem,3.6vw,5rem)/1.05 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-align:center;text-wrap:balance;color:var(--iv);margin:0}
+.cq-dest{color:var(--or)}
+@media(max-width:900px){
+ .cq-issues{grid-column:1;margin-top:calc(clamp(.6rem,1.6vh,1.1rem) - 6vw)}
+ .cq-slide{display:flex;flex-direction:column;gap:clamp(.9rem,2.5vh,1.6rem);padding:clamp(4.5rem,10vh,6rem) 6vw clamp(2.5rem,7vh,4rem)}
+ .cq-halves{grid-template-columns:1fr;gap:clamp(1.2rem,4vh,2.2rem)}
+ .cq-right{border-left:0;border-top:2px solid #ffffff24;padding-left:0;padding-top:clamp(1rem,3vh,1.6rem)}
+}
+/* Top-row Prev / Next icon buttons */
+#ctl .nv-btn{box-sizing:border-box;width:40px;height:40px;min-width:0;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#101827d9;border:1.5px solid #fff;border-radius:50%;color:#fff;cursor:pointer;line-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s,box-shadow .2s}
+#ctl .nv-btn svg{display:block;width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.nv-next{box-shadow:0 0 12px #2878FF99}
+#ctl .nv-btn:focus,#ctl .nv-btn:focus-visible{outline:3px solid #FF8A45;outline-offset:2px}
+#ctl .nv-btn[aria-disabled="true"]{opacity:.32;cursor:not-allowed;box-shadow:none}
+.pm #ctl .nv-btn{opacity:.65}
+.pm #ctl .nv-btn:hover,.pm #ctl .nv-btn:focus,.pm #ctl .nv-btn:focus-visible,.pm #ctl .nv-btn:active{opacity:1}
+.pm #ctl .nv-btn[aria-disabled="true"],.pm #ctl .nv-btn[aria-disabled="true"]:hover,.pm #ctl .nv-btn[aria-disabled="true"]:focus{opacity:.28}
+.gopen #ctl .nv-btn,body:has(#gmod:not([hidden])) #ctl .nv-btn,body:has(#rv.on) #ctl .nv-btn{display:none}

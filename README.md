@@ -46,4 +46,4 @@ Each stream in the Career Explorer has a **Seabird photos** button (bottom-left)
 In the pop-up: use the on-screen arrows or swipe on touch screens, <kbd>←</kbd> / <kbd>→</kbd> to change photo, <kbd>Esc</kbd> or a click outside the photo to close. The page does not scroll or change slides while the pop-up is open. It works in presentation mode (<kbd>P</kbd>) and fullscreen (<kbd>F</kbd>).
 
 ## Presenting
-Space / ↓ next · ↑ back · ← → step careers in the explorer · 1–4 switch stream · P presentation mode · F fullscreen · R presenter notes (figures to verify) · Esc exit.
+Space / ↓ next · ↑ back · on-screen Prev / Next buttons also move between slides · ← → step careers in the explorer · 1–4 switch stream · P presentation mode · F toggles fullscreen · R presenter notes (figures to verify) · Esc exit.

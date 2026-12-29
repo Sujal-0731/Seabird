@@ -36,6 +36,21 @@ K("Law","BALLB",DG,"",0,"Advocacy, corporate law, and judiciary service.","Long 
 K("Journalism & BSW","Media, INGOs & social policy",DG,"",0,"Media reporting, INGOs, and social policy.","Job Instability|Deadline Pressure|Professional Risks",21),
 K("BA & B.Ed","Civil service & teaching",DG,"",0,"Civil service (Lok Sewa) and academic teaching.","Limited Specialization|Competitive Recruitment|Further Education")]})()}};
 
+/* Confusion: three issues and the wrong question / right question slide. */
+const CONFUSION = {
+  issues: [
+    "Too many options",
+    "Too many opinions and ",
+    "Fear of making the wrong choice"
+  ],
+  wrong:   { label: "The wrong question",
+             q: "Which field should I jump into?",
+             vehicles: ["Science", "Management", "Humanities"] },
+  right:   { label: "The right question",
+             q: "What profession do we want to choose?" },
+  tagline: "Choose the destination, not the vehicle."
+};
+
 /* Chapter 4 reel: [title, kicker, imageKey, "work|work", "challenge|challenge", darkPanel(1), extraTip] */
 const R=[["Professional football","Athletics",23,"Club & National Play: A-Division leagues, NSL, and national team.|Beyond Playing: AFC licensed coaching, refereeing, and academies.","Short Playing Span: Peak athletic career lasts 10–12 years.|Injury Risk: Physical injuries require backup academic degrees."],
 ["Cricket","Nepal’s rising sport",24,"Franchise Leagues: NPL, PM Cup, and international T20 leagues.|Support Roles: Video analysts, umpires, and academy coaches.|Brand Value: High sponsorship appeal in Nepal right now.","Narrow Squad Spots: Only 15–20 national contracts available.|Costly Gear: Quality bats, kits, and turf training are expensive."],
@@ -81,6 +96,8 @@ const GALLERY = {
          title: "Physics lab",
          desc: "Building wireless chargers" },
         ],
-  mgt: [],
+  mgt: [{ file: "assets/seabird-image/management/excel.jpg",
+         title: "Excel Training",
+         desc: "Students learning Excel for base skill" }],
   oth: []
 };
